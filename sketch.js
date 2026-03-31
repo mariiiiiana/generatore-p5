@@ -1,12 +1,16 @@
 let spritesize = 32;
 let perlinScale = 200;
 let tileSize = 32;
-let grassimage;
 
+let grassimage;
 let waterimage;
 let sandimage;
 let bushimage;
 let saplingimage;
+let fishimage;
+let waveimage;
+let coconutTreeImage;
+let mountainImage;
 
 function preload() {
   grassimage = loadImage("assets/tiles/Leaves.png");
@@ -15,6 +19,10 @@ function preload() {
 
   bushimage = loadImage("assets/sprite/RoundBush.png");
   saplingimage = loadImage("assets/sprite/Sapling.png");
+  fishimage = loadImage("assets/sprite/Fish.png");
+  waveimage = loadImage("assets/sprite/Wave.png");
+  coconutTreeImage = loadImage("assets/sprite/CoconutTree.png");
+  mountainImage = loadImage("assets/sprite/Mountain.png");
 }
 
 function setup() {
@@ -48,8 +56,24 @@ function setup() {
         image(saplingimage, x, y, tileSize, tileSize);
       }
 
-      if (random() < 0.05 && altitude > beachLevel) {
+      if (random() < 0.08 && altitude > beachLevel) {
         image(bushimage, x, y, tileSize, tileSize);
+      }
+
+      if (random() < 0.02 && altitude < seaLevel) {
+        image(fishimage, x, y, tileSize, tileSize);
+      }
+
+      if (random() < 0.03 && altitude < seaLevel) {
+        image(waveimage, x, y, tileSize, tileSize);
+      }
+
+      if (random() < 0.02 && altitude >= beachLevel) {
+        image(coconutTreeImage, x, y, tileSize, tileSize);
+      }
+
+      if (random() < 0.04 && altitude > beachLevel) {
+        image(mountainImage, x, y, tileSize, tileSize);
       }
     }
   }
