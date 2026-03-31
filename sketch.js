@@ -1,24 +1,30 @@
-let perlinScale = 50;
+let perlinScale = 200;
+let tileSize = 16;
 
 function setup() {
-  createCanvas(200, 200);
+  createCanvas(1000, 1000);
   noStroke();
   noiseDetail(6);
 
   let centralX = width / 2;
   let centralY = height / 2;
   let seaLevel = 0.2;
-  let beachLevel = 0.25;
+  let beachLevel = 0.28;
 
-  for (let x = 0; x < width; x++) {
-    for (let y = 0; y < height; y++) {
+  for (let x = 0; x < width; x=x+tileSize) {
+    for (let y = 0; y < height; y=y+tileSize ) {
       let distanceFromCenter = dist(x, y, centralX, centralY);
       let normDistance = distanceFromCenter / (width / 2);
-      let islandShape = 1 - normDistance;
+      let altitude = 1 - normDistance; 
 
+
+      noiseDetail(6);
       let perlin = noise(x / perlinScale, y / perlinScale);
+      altitude*= perlin
+      altitude+=perlin
+      altitude-=0.5
 
-      let altitude = islandShape + perlin * 0.2;
+    
 
       if (altitude < seaLevel) {
         fill(0, 0, 255);
@@ -28,7 +34,7 @@ function setup() {
         fill(34, 139, 34);
       }
 
-      rect(x, y, 1, 1);
+      rect(x, y, tileSize, tileSize);
     }
   }
 }
